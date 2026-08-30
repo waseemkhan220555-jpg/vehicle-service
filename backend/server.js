@@ -2,8 +2,10 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./config/database");
-const customerRoutes = require("./routes/customerroutes");
-const vehicleRoutes = require("./routes/vehicleRoutes"); // 1. Added vehicle routes import
+const customerRoutes = require("./routes/customerRoutes");
+
+const vehicleRoutes = require("./routes/vehicleRoutes");
+const serviceRoutes = require("./routes/serviceRoutes"); // 1. Imported service routes
 
 const app = express();
 
@@ -11,12 +13,13 @@ const app = express();
 connectDB();
 
 // Security middleware to let the Frontend talk to the Backend
-app.use(cors({ origin: "http://localhost:5175" }));
+app.use(cors());
 app.use(express.json());
 
 // Link our custom API endpoints
 app.use("/api/customers", customerRoutes);
-app.use("/api/vehicles", vehicleRoutes); // 2. Activated vehicle route layer
+app.use("/api/vehicles", vehicleRoutes);
+app.use("/api/services", serviceRoutes); // 2. Activated service tracking route layer
 
 // Simple health check route
 app.get("/", (req, res) => {
@@ -27,3 +30,4 @@ const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
